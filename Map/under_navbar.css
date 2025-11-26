@@ -1,0 +1,69 @@
+nav {
+    background: #ffffff;
+    position: fixed; /* ยึดตำแหน่งไว้กับหน้าจอ */
+    left: 0; /* ชิดขอบซ้าย */
+    top: 0; /* ชิดขอบบน */
+    width: 65px; /* กำหนดความกว้างของแถบ */
+    height: 100vh; /* สูงเต็มหน้าจอ */
+    border-right: 1px solid #dbdbdb; /* เพิ่มเส้นขอบด้านขวา */
+    padding-top: 20px; /* เพิ่มช่องว่างด้านบนนิดหน่อย */
+    box-sizing: border-box; /* ป้องกันไม่ให้ padding ไปเพิ่มความกว้าง/สูง */
+}
+
+.undericon ul {
+    display: flex;
+    flex-direction: column; /* เปลี่ยนเป็นเรียงแนวตั้ง */
+    align-items: center; /* จัดไอคอนให้อยู่กลาง (แนวนอน) */
+    margin: 0; /* ลบ margin เริ่มต้นของ ul */
+    padding: 0; /* ลบ padding เริ่มต้นของ ul */
+    list-style: none; /* ลบจุด bullet */
+}
+
+.undericon li {
+    padding: 20px 0; /* เพิ่มช่องว่างบน-ล่าง ระหว่างไอคอน */
+}
+
+/* ขนาดรูปไอคอน */
+.undericon li img {
+    width: 24px;
+    height: auto;
+}
+
+/* ถ้าขนาดจอเป็น 16:9 */
+@media (max-aspect-ratio: 9/16) {
+
+    /* ย้าย nav ไปอยู่ด้านล่าง */
+    nav {
+        position: fixed;
+        width: 100%; /* กว้างเต็ม 100% ของจอ */
+        height: 45px; /* กำหนดความสูงของแถบ (ปรับได้) */
+        bottom: 0; /* ยึดไว้ที่ขอบล่าง */
+        top: auto; /* ลบการยึดขอบบนออก */
+        left: 0;
+
+        /* เปลี่ยนเส้นขอบจากด้านขวาเป็นด้านบน */
+        border-right: none;
+        border-top: 1px solid #dbdbdb;
+        z-index: 1000;
+    }
+
+    /* ให้ไอคอน (ul) กลับมาเรียงแนวนอน */
+    .undericon ul {
+        flex-direction: row; /* กลับไปเรียงแนวนอน */
+        justify-content: space-around; /* กระจายไอคอนให้เท่าๆ กัน */
+        align-items: center; /* จัดให้อยู่กลาง (แนวตั้ง) ของแถบ */
+        height: 5px; /* ทำให้ ul สูงเท่า nav */
+    }
+
+    /* 3. ปรับระยะห่างไอคอน (li) ใหม่ */
+    .undericon li {
+        padding: 10px 10px; /* ลบ padding บน-ล่าง, เพิ่ม ซ้าย-ขวา เล็กน้อย */
+    }
+
+    /*  แก้ margin ของ body */
+    body {
+        /* ลบ margin ด้านซ้ายที่เคยเว้นไว้สำหรับแถบข้าง */
+        margin-left: 0;
+        padding-bottom: 60px; /* เพิ่มช่องว่างให้เนื้อหาดูไม่ชิด */
+    }
+}

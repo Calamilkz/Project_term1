@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #c70039; /* เปลี่ยนสีหลักเป็น Deep Red */
+    --text-color: #333;
+    --light-gray: #f2f2f2;
+    --medium-gray: #e0e0e0;
+    --dark-gray: #555;
+    --border-radius: 8px;
+    --font-size-sm: 0.85rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.15rem;
+}
+
+body {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-gray);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    color: var(--text-color);
+}
+
+.container {
+    background-color: #fff;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid var(--medium-gray);
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    z-index: 10;
+}
+
+.post-header .back-button {
+    font-size: var(--font-size-lg);
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.post-header .header-username-link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.post-header .header-username {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+}
+
+/* ปุ่มติดตามจะเปลี่ยนเป็นสีใหม่ */
+.post-header .follow-button {
+    background-color: #c70039;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* Post Content */
+.post-content {
+    flex-grow: 1;
+    padding-bottom: 70px;
+}
+
+/* Image Slider */
+.image-slider-container {
+    width: 100%;
+    height: 350px;
+    background-color: var(--medium-gray);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.slider-wrapper {
+    display: flex;
+    height: 100%;
+}
+
+.slider-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: none;
+}
+
+.slider-image.active {
+    display: block;
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: var(--font-size-lg);
+    z-index: 5;
+    transition: background-color 0.3s ease;
+}
+
+.slider-arrow:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.prev-arrow {
+    left: 10px;
+}
+
+.next-arrow {
+    right: 10px;
+}
+
+
+.caption-dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.caption-dots .dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--medium-gray);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* จุดนำทางก็จะเปลี่ยนเป็นสีใหม่ */
+.caption-dots .dot.active {
+    background-color: #c70039;
+}
+
+.post-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    padding: 0 15px;
+    margin-bottom: 10px;
+}
+
+.post-description {
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+    padding: 0 15px;
+    margin-bottom: 15px;
+    color: var(--dark-gray);
+}
+
+.post-tags {
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+/* แท็กก็จะเปลี่ยนเป็นสีใหม่ */
+.post-tags span {
+    background-color: var(--light-gray);
+    color: #c70039;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.75rem;
+    margin-right: 8px;
+    white-space: nowrap;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    gap : 5px ;
+    align-items: center;
+    padding: 15px;
+    border-top: 1px solid var(--medium-gray);
+    border-bottom: 1px solid var(--medium-gray);
+    margin-bottom: 20px;
+}
+
+.post-actions .action-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--dark-gray);
+    font-size: var(--font-size-md);
+}
+
+.post-actions .action-item i {
+    cursor: pointer;
+}
+
+.post-actions .action-item.save-button {
+    margin-left: auto;
+}
+
+/* Suggested Shops, Related Posts... */
+/* ... (สไตล์ส่วนอื่นๆ) ... */
+
+.suggested-shops, .related-posts {
+    display: block ;
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+.suggested-shops h2, .related-posts h2 {
+    font-size: var(--font-size-md);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+.shop-card {
+    display: flex;
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 10px;
+    align-items: center;
+    gap: 10px;
+}
+
+.shop-card .shop-logo {
+    width: 60px;
+    height: 60px;
+    background-color: var(--medium-gray);
+    border-radius: var(--border-radius);
+    flex-shrink: 0;
+}
+
+.shop-card .shop-logo img {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+}
+
+.shop-card .shop-info {
+    flex-grow: 1;
+}
+
+.shop-card .shop-name {
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    margin-bottom: 5px;
+}
+
+.shop-card .shop-rating {
+    font-size: 0.75rem;
+    color: orange;
+    margin-bottom: 5px;
+}
+
+.shop-card .shop-rating i {
+    margin-right: 2px;
+}
+
+.shop-card .shop-rating span {
+    color: var(--dark-gray);
+}
+
+.shop-card .shop-distance,
+.shop-card .shop-category {
+    font-size: 0.7rem;
+    color: var(--dark-gray);
+}
+
+.related-post-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.related-post-card {
+    width: 100%;
+    height: 150px;
+    background-color: var(--medium-gray);
+    border-radius: var(--border-radius);
+}
+
+
+/* Bottom Navigation */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 400px;
+    height: 60px;
+    background-color: #fff;
+    border-top: 1px solid var(--medium-gray);
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.05);
+    z-index: 100;
+}
+
+.bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--dark-gray);
+    font-size: 0.7rem;
+    flex-grow: 1;
+    transition: color 0.2s;
+}
+
+.bottom-nav .nav-item.active {
+    color: #c70039; 
+}
+
+.bottom-nav .nav-item img {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 3px;
+    filter: grayscale(100%) brightness(80%); 
+    transition: filter 0.2s;
+}
+
+/* IMPORTANT: ปรับสูตร Filter ให้แปลงสีเป็น #c70039 */
+.bottom-nav .nav-item.active img {
+    /* Filter ที่แปลงสีดำ/เทา ให้เป็นสี #c70039 */
+    filter: invert(10%) sepia(87%) saturate(5139%) hue-rotate(352deg) brightness(84%) contrast(117%); 
+}

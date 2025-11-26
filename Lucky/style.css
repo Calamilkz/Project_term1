@@ -1,0 +1,317 @@
+/* ==========================================================================
+   STYLE.CSS - Lucky Page Styling
+   ========================================================================== */
+
+/* 1. โครงสร้างหลัก (Layout & Container)
+   -------------------------------------------------------------------------- 
+*/
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+
+}
+
+/* คอนเทนเนอร์หลักสำหรับหน้า Lucky (จัด Flex แนวตั้งเต็มจอ) */
+.lucky-page-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 450px;
+    height: 100vh;
+    background-color: #ffffff; /* พื้นหลังสีขาว */
+    overflow: hidden; /* ซ่อน Scrollbar ของหน้าหลัก (เราจะไป Scroll ในจุดที่จำเป็นแทน) */
+    position: relative;
+}
+
+/* Wrapper สำหรับเนื้อหาตรงกลาง (รูปเซียมซี/การ์ด) */
+.main-content-wrapper {
+    flex-grow: 1; /* ขยายให้เต็มพื้นที่ว่างที่เหลือ */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* จัดกึ่งกลางทั้งแนวตั้งและแนวนอน */
+    padding: 10px;
+    overflow-y: auto; /* เผื่อไว้กรณีเนื้อหาล้นจอจริงๆ */
+}
+
+/* พื้นที่วาดรูปภาพ/การ์ด */
+.drawing-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* 2. ส่วนหัว (Header)
+   -------------------------------------------------------------------------- 
+*/
+.header-section {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0; /* ห้ามหดตัว */
+    z-index: 20;    /* อยู่เหนือเนื้อหาปกติ */
+}
+
+.header-pill {
+    background-color: white;
+    padding: 8px 20px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* ปุ่มทดสอบ (Dev Only) */
+.test-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 10px;
+    padding: 5px 10px;
+    z-index: 100;
+    cursor: pointer;
+    background: #eee;
+    border: 1px solid #999;
+    border-radius: 5px;
+}
+
+/* 3. อนิเมชั่นและการแสดงผลก่อนสุ่ม (Pre-Result)
+   -------------------------------------------------------------------------- 
+*/
+.lucky-stick {
+    width: 500px;
+    max-width: 50%;
+}
+
+.lucky-stick img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Animation เขย่า */
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.drawing-container.shake-active img , .drawing-container.shake-active {
+    animation: shake 0.5s;
+    animation-iteration-count: infinite;
+}
+
+/* 4. เลย์เอาท์ผลลัพธ์ (Result Layout) - รูปเซียมซีคู่การ์ด
+   -------------------------------------------------------------------------- 
+*/
+.result-layout {
+    display: flex;
+    align-items: center;    /* จัดกึ่งกลางแนวตั้ง */
+    justify-content: center;
+    gap: 15px;              /* ระยะห่างระหว่างกระบอกกับการ์ด */
+    width: 100%;
+    max-width: 600px;       /* ไม่ให้กว้างเกินไปบนจอคอม */
+}
+
+/* รูปกระบอกเซียมซีขนาดเล็ก (ที่โชว์คู่การ์ด) */
+.mini-stick {
+    width: 24px;            /* ขนาดกำลังดี */
+    height: auto;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2)); /* ใส่เงาให้ดูมีมิติ */
+    padding-left: 25px ;
+}
+
+/* Responsive: ปรับเมื่อจอเล็ก (มือถือ) */
+@media (max-width: 420px) {
+    .result-layout {
+        gap: 0;
+    }
+    
+    .mini-stick {
+        width: 40;        /* ย่อรูปลง */
+        margin-bottom: -15px; /* ขยับให้ซ้อนหลังการ์ดนิดๆ ดูสวยขึ้น */
+        z-index: 1;
+    }
+    
+    .gold-card {
+        z-index: 2;         /* ให้การ์ดทับรูปกระบอก */
+    }
+}
+
+/* 5. การ์ดทอง (Gold Card Styling)
+   -------------------------------------------------------------------------- 
+*/
+.gold-card {
+    position: relative;
+    width: 90%;             /* ยืดหยุ่นตามหน้าจอ */
+    max-width: 320px;       /* ไม่ใหญ่เกินไป */
+    background-color: #DCC67B;
+    border: 3px solid #A08C45;
+    border-radius: 15px;
+    padding: 10px;          /* ลด Padding ลงเพื่อประหยัดพื้นที่ */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+    text-align: left;
+    margin: 0 auto;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.shop-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1A1A1A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%; 
+}
+
+/* รูปภาพในการ์ด */
+.gold-card .image-placeholder {
+    width: 100%;
+    height: 220px;          /* ⭐ Fix ความสูงรูป ไม่ให้ดันเนื้อหาตก */
+    min-height: 220px;
+    background-color: #E9DFA6;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    overflow: hidden;       /* ตัดรูปส่วนเกิน */
+}
+
+/* กล่องข้อความและรายละเอียด */
+.content-box {
+    background-color: #E9DFA6;
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 5px;
+    
+    /* ⭐ ระบบ Scroll ภายในการ์ด (แก้ปัญหาจอเล็กแล้วตกขอบ) */
+    max-height: 220px;      /* ความสูงสูงสุดของกล่องข้อความ */
+    overflow-y: auto;       /* ถ้าเนื้อหาเกิน ให้มี Scrollbar ในนี้แทน */
+    scrollbar-width: thin;  /* Firefox: Scrollbar บาง */
+}
+
+/* ตกแต่ง Scrollbar (Chrome/Safari) */
+.content-box::-webkit-scrollbar {
+    width: 4px;
+}
+.content-box::-webkit-scrollbar-thumb {
+    background-color: #B8A560;
+    border-radius: 4px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    color: #1A1A1A;
+}
+
+.card-desc {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #333;
+    margin-bottom: 8px;
+    
+    /* แก้ปัญหาข้อความทะลุ */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+.divider {
+    height: 1px;
+    background-color: #B8A560;
+    margin: 8px 0;
+    opacity: 0.5;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.link-btn {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* 6. พื้นที่ด้านล่าง (Action Area)
+   -------------------------------------------------------------------------- 
+*/
+.action-area {
+    padding: 20px;
+    text-align: center;
+    background: white;
+    z-index: 10;
+    padding-bottom: 90px;   /* ⭐ เผื่อพื้นที่ด้านล่างให้ Navbar (สำคัญมาก!) */
+    flex-shrink: 0;
+}
+
+.action-button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 60px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(255, 105, 180, 0.4);
+    transition: transform 0.1s;
+}
+
+.action-button:active {
+    transform: scale(0.95);
+}
+
+.action-button:disabled {
+    background-color: #ccc;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.status-info {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #666;
+    min-height: 25px;
+}
+
+nav {
+    z-index: 9999 !important;
+}
+
+@media (max-aspect-ratio: 9/16) {
+    .action-area {
+        padding-bottom: 60px; /* เว้นที่ด้านล่างเพิ่มเฉพาะในมือถือ */
+    }
+}

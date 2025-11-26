@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Map UI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="under_navbar.css">
+</head>
+ิ<body>
+
+    <nav>
+        <div class="undericon">
+            <ul>
+                <li><a href="../Home1/index.html" class="Home_icon"><img src="/Image/Icon/Home_Icon.svg"></a></li>
+                <li><a href="../Reel/reel.html" class="Reel_icon"><img src="/Image/Icon/Reel_Icon.svg"></a></li>
+                <li><a href="Map.html" class="Map_icon"><img src="/Image/Icon/Location_icon_onpage.svg"></a></li>
+                <li><a href="../Lucky/Lucky.html" class="Lucky_icon"><img src="/Image/Icon/Random_Icon.svg"></a></li>
+                <li><a href="../Personal/grid1.html" class="Personal_icon"><img src="/Image/Icon/Personal_Icon.svg"></a></li>
+            </ul>
+        </div>
+    </nav>
+    
+<div class="mobile-container">
+
+        <div class="map-area">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d28056.690671457607!2d100.54720225!3d13.751318999999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sth!2sth!4v1763521697112!5m2!1sth!2sth" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                id="Map-frame">
+            </iframe>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="ค้นหาร้านค้าใกล้ฉัน" id="Search-Input">
+        </div>
+
+        <div class="bottom-sheet" id="bottomSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-content">
+                <div class="sheet-header">
+                    <h2>ร้านอาหาร</h2>
+                    <div class="filter-bar">
+                        <button class="filter-btn active">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                                <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
+                            </svg>
+                            ราคา
+                        </button>
+                        <button class="filter-btn">คะแนน</button>
+                        <button class="filter-btn">รีวิว</button>
+                    </div>
+                </div>
+                
+                <div class="list-container">
+                    <div class="restaurant-item">
+                        <div class="item-thumbnail">
+                            <img src="Image\Icon/LOGO/moo.png.jpeg" alt="" style="width: 60px; height: 60px; border-radius: 8px ;">
+                        </div>
+                        <div class="item-info">
+                            <p class="item-name">ขาหมูนายเติ้ล ต้นตำหรับขาหมู - สาขาราม 2</p>
+                            <p class="item-details">📍 0.7 กม. • ☕ 16:00-21:00 • 💰 50 บาท</p>
+                        </div>
+                    </div>
+                    <div class="ratings-row">
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">อร่อยดีสมคำร่ำรือ ถือว่าเป็นร้านขาหมูที่คุ้มค่ามาก ให้เยอะ เนื้ออร่อย หนังนุ่ม</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">อร่อยมากๆค่ะปกติเป็นคนไม่กินข้าวขาหมูเลยแต่เจ้านี้มาซ้ำหลายรอบ</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★</div>
+                            <p class="rating-text">พอทานได้แต่ไม่ถึงกับอร่อยหรือว้าวนะ</p>
+                        </div>
+                </div>
+                    
+                <div class="list-container">
+                    <div class="restaurant-item">
+                        <div class="item-thumbnail">
+                            <img src="Image\Icon/LOGO/kai.png.jpeg" alt="" style="width: 60px; height: 60px; border-radius: 8px ;">
+                        </div>
+                        <div class="item-info">
+                            <p class="item-name">ร้านนายน้อยข้าวมันไก่ตอน2​</p>
+                            <p class="item-details">📍 0.5 กม. • ☕ 07:00-20:00 • 💰 60</p>
+                        </div>
+                    </div>
+                    <div class="ratings-row">
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">เป็นข้าวมันไก่ที่อร่อยที่สุดในชีวิตค่ะ น้ำจิ้มเด็ด ข้าวไม่เลี่ยนเกินไป ไก่สด</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★★</div>
+                            <p class="rating-text">ข้าวมันไก่อร่ออยดีครับ ข้าวไม่มันเกินไป ไก่ก็ไม่แห้งเกินไป</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">อร่อยค่ะ​ ลองสั่งมาจากไลน์แมน​ ไก่ต้ม​ ไก่ทอด​ น้ำจิ้ม​ ข้าว​ อร่อยทุกอย่างเลย</p>
+                        </div>
+                </div>
+
+                <div class="list-container">
+                    <div class="restaurant-item">
+                        <div class="item-thumbnail">
+                            <img src="Image\Icon/LOGO/Guy.png.jpeg" alt="" style="width: 60px; height: 60px; border-radius: 8px ;">
+                        </div>
+                        <div class="item-info">
+                            <p class="item-name">ร้านก๋วยจั๊บนายเอ็ก</p>
+                            <p class="item-details">📍 0.1 กม. • ☕ 08:00-00:00 • 💰 60 บาท</p>
+                        </div>
+                    </div>
+                    <div class="ratings-row">
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">ก๋วยจั๊บร้านดังที่ต้องต่อคิวถึงได้ทาน มีโต๊ะค่อนข้างเยอะ</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">ก๋วยจั๊บร้อนร้อนแนะนำร้านนี้ค่ะ</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★★</div>
+                            <p class="rating-text">อาหารอร่อย ก๋วยจั๊บน้ำซุปหอมกลมกล่อม</p>
+                        </div>
+                </div>
+
+                <div class="list-container">
+                    <div class="restaurant-item">
+                        <div class="item-thumbnail">
+                            <img src="Image\Icon/LOGO/somtum.png.jpeg" alt="" style="width: 60px; height: 60px; border-radius: 8px ;">
+                        </div>
+                        <div class="item-info">
+                            <p class="item-name">ส้มตำ นัวร์อุดร สาขารัชดา</p>
+                            <p class="item-details">📍 1.2 กม. • ☕ 11:00-22:00 • 💰 70 บาท</p>
+                        </div>
+                    </div>
+                    <div class="ratings-row">
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">อร่อยแซ่บนัวร์ รสชาติอีสานบ้านอุดรของแท้</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★★★</div>
+                            <p class="rating-text">บริการดีค่ะ มีหลายที่นั่ง</p>
+                        </div>
+                        <div class="rating-box">
+                            <div class="stars">★★★★</div>
+                            <p class="rating-text">บรรยากาศดีค่ะ</p>
+                        </div>
+                </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

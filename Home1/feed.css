@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-y: hidden;
+}
+body {
+    font-family: 'IBM Plex Sans Thai', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* เปลี่ยนเป็น flex-start เพื่อให้เนื้อหาอยู่ด้านบน */
+    min-height: 100vh; /* ให้ความสูงอย่างน้อยเต็มหน้าจอ */
+    background-color: #ffffff; 
+}
+
+/* Container ที่จำลองหน้าจอมือถือ */
+.container {
+    width: 100%;
+    max-width: 450px; 
+    min-width: 415px;
+    height: 100vh;
+    background-color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column; 
+    position: relative;
+    overflow-y:auto;
+}
+
+/* ส่วนหัวและแถบตัวเลือก (Header) */
+.tab-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px 5px 15px;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    background-color: #fff;
+    flex-shrink: 0; 
+}
+
+.tab-option {
+    padding: 0 15px 10px 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #888;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.tab-option.active {
+    color: black;
+    position: relative;
+}
+
+/* เส้นขีดใต้ตัวเลือก 'ใกล้คุณ' */
+.tab-option.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    right: 15px;
+    height: 3px;
+    background-color: black;
+    border-radius: 2px;
+}
+
+/* **สไตล์สำหรับปุ่มค้นหาที่ถูกคลิก** */
+.search-button { 
+    position: absolute;
+    right: 15px;
+    font-size: 1.2em;
+    padding-bottom: 10px;
+    cursor: pointer; 
+}
+
+/* **สไตล์สำหรับแถบค้นหาใหม่** */
+.search-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0; 
+}
+
+.search-bar.hidden {
+    display: none; /* ซ่อนเมื่อไม่ได้ใช้งาน */
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 1em;
+    outline: none;
+}
+
+.close-search {
+    margin-left: 10px;
+    font-size: 1.2em;
+    color: #888;
+    cursor: pointer;
+}
+
+/* ส่วนเนื้อหาที่เป็น Grid */
+.content-grid {
+    /* ลบ overflow-y: auto; ออก */
+    flex-grow: 1; 
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px;
+    padding-bottom: 80px;
+}
+
+/* การ์ดเนื้อหา */
+.card {
+    background-color: #f7f7f7; 
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-image-placeholder {
+    height: 250px; 
+    width: 100%;
+    background-color: #e0e0e0;
+    /* เพิ่ม: ทำให้ a tag มีลักษณะเหมือน block เพื่อกำหนดขนาดได้ */
+    display: block; 
+    /* เพิ่ม: ลบเส้นใต้และเปลี่ยนสีลิงก์ */
+    text-decoration: none; 
+    cursor: pointer;
+}
+
+.card-info {
+    padding: 5px;
+    font-size: 0.85em;
+    max-height: 60px;
+}
+
+.card-text {
+    margin: 0;
+    font-weight: 500;
+    max-height: 30px;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+    color: #888;
+}
+
+/* สไตล์สำหรับ Profile (A tag) */
+.user-profile {
+    display: flex;
+    align-items: center;
+    font-size: 0.8em;
+    text-decoration: none; 
+    color: #888; 
+    transition: color 0.1s;
+}
+
+.user-profile.clickable {
+    cursor: pointer; 
+}
+
+.user-profile.clickable:hover {
+    color: #333; 
+}
+
+.user-profile i {
+    font-size: 0.6em;
+    margin-right: 5px;
+}
+
+/* สไตล์สำหรับปุ่ม Like */
+.likes{
+    display: flex;
+    align-items: center;
+}
+
+.like-button{
+    cursor: pointer; 
+    margin-left: 5px; 
+    color: #888; 
+    transition: color 0.1s;
+}
+
+.like-button.active{
+    color: #c70039; 
+}
+
+/* แถบเมนูด้านล่าง (Navigation Bar) */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 60px; 
+    border-top: 1px solid #eee;
+    background-color: white;
+    flex-shrink: 0; 
+}
+
+.nav-item {
+    padding: 0; 
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%; 
+    flex-grow: 1; 
+}
+
+.nav-item img {
+    height: 25px; 
+    width: 25px;
+    filter: grayscale(100%) brightness(1.5);
+    transition: filter 0.2s; 
+}
+
+/* สไตล์สำหรับไอคอนที่ Active */
+.nav-item.active img {
+    filter: invert(15%) sepia(80%) saturate(6000%) hue-rotate(330deg) brightness(0.7) contrast(1);
+}
